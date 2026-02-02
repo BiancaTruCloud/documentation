@@ -41,6 +41,10 @@ localization:
      - This module improves the MyInvois E-invoicing feature by adding proper support for self
        billing, rendering the MyInvois QR code in the invoice PDF file and allows better management
        of foreign customer TIN.
+   * - :guilabel:`Malaysia - E-invoicing (POS)`
+     - `l10n_my_edi_pos`
+     - This module includes the features required to send invoices and consolidated invoices to the
+       MyInvois system when using the POS app.
 
 .. _malaysia/configuration/company:
 
@@ -314,6 +318,63 @@ Send debit notes to MyInvois
 :ref:`Issue a debit note from an existing bill or invoice <accounting/credit_notes/issue-debit-note>`
 and click :guilabel:`Send To MyInvois`. In MyInvois, it appears then as a :guilabel:`Debit Note` if
 issued from an invoice or a :guilabel:`Self-billed Debit Note` from a vendor bill.
+
+.. _malaysia/myinvois/pos_workflow:
+
+POS workflow
+------------
+
+Two workflows are available to issue e-invoices in the Point of Sale:
+
+- **Individual e-invoice**: Issue an e-invoice immediately for a specific order using the
+  customer's details.
+- **Consolidated e-invoice**: Create orders normally, then aggregate them periodically into a
+  single consolidated e-invoice.
+
+.. _malaysia/myinvois/pos_workflow/submit:
+
+Send invoices to MyInvois
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To issue an individual e-invoice, :ref:`create an invoice <receipts-invoices/invoices>`. Ensure
+the selected customer has a valid **TIN** or **Identification Number**.
+
+.. note::
+   When the MyInvois server does not instantly return the validation status, the QR code does not
+   appear on the invoice. Odoo automatically fetches the status in the background. Access the
+   invoice again later to retrieve the validated version.
+
+.. _malaysia/myinvois/pos_workflow/consolidated:
+
+Consolidated e-invoice
+~~~~~~~~~~~~~~~~~~~~~~
+
+Orders that are not e-invoiced individually can be aggregated into a consolidated e-invoice.
+
+#. Navigate to :menuselection:`Point of Sale --> Orders --> Consolidated Invoice`.
+#. Click :guilabel:`New` and set the :guilabel:`Date From` and :guilabel:`Date To`.
+#. Click :guilabel:`Submit to MyInvois`.
+
+Odoo automatically fetches all eligible POS orders within that timeframe that have not been
+individually invoiced nor refunded.
+
+.. note::
+   Orders belonging to an **open** POS session are not included in the consolidation. Close the
+   session to include them.
+
+To submit the consolidation, click :guilabel:`Submit to MyInvois` on the form view, or select
+multiple records in the list view and use the action menu. Consolidated e-invoices are issued to
+the pre-configured **General Public** contact.
+
+.. _malaysia/myinvois/pos_workflow/refund:
+
+Refunds
+~~~~~~~
+
+To refund a customer, :ref:`process a return <pos/refund>`.
+
+Refunds for orders e-invoiced individually or via consolidation must be issued as e-invoices
+(Refund Notes). To do so, enable :guilabel:`Invoice` when processing the payment.
 
 Access invoices via QR code
 ---------------------------
